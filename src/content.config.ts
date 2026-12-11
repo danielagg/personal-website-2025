@@ -19,6 +19,7 @@ const project = defineCollection({
     title: z.string(),
     gitHubUrl: z.string(),
     liveUrl: z.string().optional(),
+    liveLabel: z.string().optional(),
   }),
 });
 
