@@ -26,42 +26,48 @@ export const COMPANIES = ["iPractice", "Apiumhub", "Glownexus", "Atos Consulting
 
 export const SERVICES = [
   {
-    title: "AI features that survive production",
+    title: "AI products & workflows",
     description:
-      "LLM-powered features built like the rest of your product: tested, monitored, and triaged fast when they misbehave.",
+      "Software built with models, retrieval, agents, and tool calling. Wired into your existing codebase and real workflows, past the prototype stage.",
   },
   {
-    title: "Product builds, end to end",
+    title: "AI platform & operations",
     description:
-      "From the domain model to the screen your users touch: web, internal tools or mobile. Shipped in small, working increments.",
+      "The engineering around the model: evals, security, observability, deployment, scaling, and cost control so your AI systems stay predictable in production.",
   },
   {
-    title: "Architecture that can change its mind",
+    title: "Full-stack product engineering",
     description:
-      "Modular monoliths, vertical slices and DDD. Structures that keep evolving without piling up technical debt.",
+      "End-to-end delivery for web and B2B software, from domain design to UI. I work in whatever stack fits your team: .NET, TypeScript, Go, Python, or Rust.",
   },
   {
-    title: "AI in your team’s dev loop",
+    title: "Architecture & cloud delivery",
     description:
-      "Turn code review, test generation and repetitive chores into prompts and pipelines your engineers actually use.",
+      "Event-driven systems, identity, CI/CD, and production ops on Azure or AWS. Experience scaling enterprise platforms, including a B2B system for 20,000+ suppliers.",
   },
 ];
 
-export const JOBS = [
+export const JOBS: {
+  start: string;
+  end: string | null;
+  company: string;
+  url: string;
+  role: string;
+  focus?: string;
+}[] = [
   {
     start: "2023-12",
     end: null,
     company: "iPractice",
     url: "https://ipractice.com",
-    place: "Amsterdam",
-    role: "Senior Full Stack Developer · Production AI Platforms & Products",
+    role: "Senior Full Stack Developer",
+    focus: "Production AI Platforms & Products",
   },
   {
     start: "2021-04",
     end: "2023-11",
     company: "Apiumhub",
     url: "https://apiumhub.com",
-    place: "A Coruña",
     role: "Senior Full Stack Developer",
   },
   {
@@ -69,7 +75,6 @@ export const JOBS = [
     end: "2021-04",
     company: "Glownexus",
     url: "https://www.glownexus.com/",
-    place: "Budapest",
     role: "Full Stack Developer",
   },
   {
@@ -77,7 +82,6 @@ export const JOBS = [
     end: "2018-09",
     company: "Atos Consulting",
     url: "https://atos.net/en/",
-    place: "Budapest",
     role: "Junior/Medior .NET Developer",
   },
 ];
