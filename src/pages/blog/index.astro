@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import FormattedDate from "../../components/FormattedDate.astro";
-import Layout from "../../layouts/Main.astro";
+import PageHeading from "../../components/landing/PageHeading.astro";
+import Page from "../../layouts/Page.astro";
 
 const posts = await getCollection("blog");
 
@@ -10,25 +11,30 @@ const sortedPosts = posts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Layout>
-  <section class="animate-in">
-    <h1>Blog</h1>
-    <p class="text-accent">
-      I sometimes write about my experiences, learnings, and thoughts on software.
-    </p>
-  </section>
+<Page>
+  <PageHeading title="Blog">
+    <p>I sometimes write about my experiences, learnings, and thoughts on software.</p>
+  </PageHeading>
 
-  <ul class="animate-in flex flex-col gap-12 pt-12">
+  <ul role="list" class="border-rule border-t">
     {sortedPosts.map((post) => (
-      <li>
-        <a href={`/blog/${post.id}/`}>
-          <h2 class="m-0 text-2xl font-bold">{post.data.title}</h2>
-          <p class="text-accent text-base">
-            <FormattedDate date={post.data.pubDate} />
-          </p>
-          <p class="text-accent pt-2 text-base">{post.data.description}</p>
+      <li class="border-rule border-b">
+        <a
+          href={`/blog/${post.id}/`}
+          class="hover:bg-raise group flex flex-wrap gap-x-8 gap-y-1.5 px-1 py-6"
+        >
+          <FormattedDate
+            date={post.data.pubDate}
+            class="text-dim flex-[0_0_8rem] pt-0.5 text-sm whitespace-nowrap"
+          />
+          <span class="min-w-0 flex-[1_1_30rem]">
+            <h2 class="text-bright group-hover:text-glare text-[1.1875rem] leading-snug font-semibold">
+              {post.data.title}
+            </h2>
+            <p class="text-muted mt-1.5 max-w-150">{post.data.description}</p>
+          </span>
         </a>
       </li>
     ))}
   </ul>
-</Layout>
+</Page>

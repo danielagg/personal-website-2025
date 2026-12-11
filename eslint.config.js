@@ -27,6 +27,9 @@ export default [
       "@typescript-eslint/no-unsafe-return": "off",
       "jsx-a11y/no-noninteractive-element-interactions": "off",
       "jsx-a11y/click-events-have-key-events": "off",
+      // Safari/VoiceOver drops list semantics when list-style is none (Tailwind's default),
+      // so an explicit role="list" is needed, not redundant.
+      "jsx-a11y/no-redundant-roles": ["error", { nav: ["navigation"], ul: ["list"], ol: ["list"] }],
     },
   },
 ];

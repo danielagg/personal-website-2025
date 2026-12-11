@@ -1,0 +1,12 @@
+---
+import Container from "./Container.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <Container class="text-dim flex flex-wrap justify-between gap-3 pt-10 pb-9 text-xs tracking-[0.06em]">
+    <p>© {year} Daniel Agg</p>
+    <p class="hidden sm:block">danielagg.com</p>
+  </Container>
+</footer>

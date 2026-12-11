@@ -1,0 +1,40 @@
+---
+import { COMPANIES } from "../../data/landing";
+---
+
+<!--
+  A scrolling list of past employers. The pause toggle is a plain checkbox, so it works
+  without JavaScript (WCAG 2.2.2). With reduced motion the list sits still and wraps.
+-->
+<div class="marquee border-rule flex flex-col gap-x-8 gap-y-3 border-y py-5 sm:flex-row sm:items-center">
+  <p id="shipped-at" class="text-dim flex-none text-xs tracking-[0.08em] uppercase">
+    Shipped software at
+  </p>
+
+  <div class="marquee-mask min-w-0 flex-auto overflow-hidden">
+    <div class="marquee-track font-display text-muted flex w-max text-[2.5rem] leading-none whitespace-nowrap motion-reduce:w-auto motion-reduce:whitespace-normal">
+      <ul
+        role="list"
+        aria-labelledby="shipped-at"
+        class="flex gap-x-14 pr-14 motion-reduce:flex-wrap motion-reduce:gap-x-8 motion-reduce:gap-y-2"
+      >
+        {COMPANIES.map((company) => (
+          <li class="flex gap-x-14 motion-reduce:gap-x-8 motion-reduce:last:*:hidden">
+            {company}
+            <span aria-hidden="true" class="text-rule-strong">
+              //
+            </span>
+          </li>
+        ))}
+      </ul>
+      <ul role="list" aria-hidden="true" class="flex gap-x-14 pr-14 motion-reduce:hidden">
+        {COMPANIES.map((company) => (
+          <li class="flex gap-x-14">
+            {company}
+            <span class="text-rule-strong">//</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>

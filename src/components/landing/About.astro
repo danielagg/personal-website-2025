@@ -1,0 +1,77 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { JOBS } from "../../data/landing";
+
+const monthYear = (yearMonth: string) =>
+  new Date(`${yearMonth}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+const subheading = "text-dim mb-3.5 text-xs tracking-[0.08em] uppercase";
+---
+
+<section id="about" aria-labelledby="about-title" class="pt-20 md:pt-30">
+  <SectionHeading id="about-title" title="About" />
+
+  <div class="grid gap-x-16 gap-y-14 md:grid-cols-2">
+    <div class="text-soft flex min-w-0 flex-col gap-4.5">
+      <p>
+        I design and build scalable software on Azure and AWS. LLM tooling sits at the center of my
+        workflow. AI handles code reviews, test generation, monitoring and production triage, so the
+        humans get to think.
+      </p>
+      <p>
+        I’m drawn to adaptable architectures: modular monoliths, vertical slices, Domain-Driven
+        Design, and trunk-based development behind feature flags. Software that keeps changing
+        without piling up debt.
+      </p>
+      <p class="font-display text-bright mt-2 text-[clamp(1.75rem,1.5vw+1.25rem,2.125rem)] leading-[1.15]">
+        Pragmatic by default. The goal is a <span class="text-accent glow">working product</span>.
+      </p>
+      <ul role="list" class="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <li>
+          <a href="/experience-nuggets" class="text-accent hover:text-glare">
+            <span class="link-rule">my engineering philosophy</span>
+            <span aria-hidden="true"> →</span>
+          </a>
+        </li>
+        <li>
+          <a href="/blog" class="text-accent hover:text-glare">
+            <span class="link-rule">read my posts</span>
+            <span aria-hidden="true"> →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="min-w-0">
+      <h3 class={subheading}>Professional Experience</h3>
+      <ol role="list" class="border-rule border-t">
+        {JOBS.map((job) => (
+          <li class="border-rule flex flex-wrap gap-x-6 gap-y-0.5 border-b px-1 py-4 text-sm">
+            <span class="text-dim flex-[0_0_9.5rem] whitespace-nowrap">
+              <time datetime={job.start}>{monthYear(job.start)}</time> –{" "}
+              {job.end ? <time datetime={job.end}>{monthYear(job.end)}</time> : "now"}
+            </span>
+            <span class="min-w-0 flex-[1_1_14rem]">
+              <a
+                href={job.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-bright link-rule hover:text-glare font-semibold"
+              >
+                {job.company}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <span class="text-dim"> · {job.place}</span>
+              <br />
+              <span class="text-muted">{job.role}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -14,11 +14,20 @@ const { number, nugget } = Astro.props;
 const { Content } = await render(nugget);
 ---
 
-<section>
-  <h3 class="m-0 text-2xl font-bold">
-    {number}. {nugget.data.title}
-  </h3>
-  <div class="text-accent prose text-base">
-    <Content />
+<li class="border-rule flex gap-x-5 border-b py-7 sm:gap-x-10">
+  <p
+    aria-hidden="true"
+    class="font-display text-accent w-9 flex-none text-[2.5rem] leading-none sm:w-12"
+  >
+    {number}
+  </p>
+  <div class="max-w-170 min-w-0">
+    <h3 class="text-bright text-[1.1875rem] leading-snug font-semibold">
+      <span class="sr-only">{number}. </span>
+      {nugget.data.title}
+    </h3>
+    <div class="prose mt-2.5">
+      <Content />
+    </div>
   </div>
-</section>
+</li>

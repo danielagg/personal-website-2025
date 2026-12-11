@@ -1,0 +1,18 @@
+---
+interface Props {
+  /** Id for the heading, so its section can point at it with aria-labelledby. */
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 md:mb-10">
+  <h2
+    id={id}
+    class="font-display text-bright text-[clamp(2.75rem,3vw+1.75rem,3.5rem)] leading-none font-normal uppercase"
+  >
+    {title}
+  </h2>
+</div>

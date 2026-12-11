@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Terminal palette. Every text color passes WCAG AA (4.5:1) on --color-bg,
+   except --color-faint and --color-rule-strong, which are for decoration only. */
+@theme {
+  --color-*: initial;
+  --color-bg: #0c0b09;
+  --color-panel: #0f0e0b;
+  --color-raise: #15130f;
+  --color-rule: #2a261f;
+  --color-rule-strong: #4a4335;
+  --color-faint: #5a5243;
+  --color-dim: #9a8f7a;
+  --color-muted: #b9ad95;
+  --color-soft: #cfc3aa;
+  --color-ink: #e8dcc4;
+  --color-bright: #f4ead6;
+  --color-glare: #fff4dc;
+  --color-accent: #4fe3f0;
+
+  --animate-line-in: line-in 0.45s ease-out both;
+  --animate-marquee: marquee 38s linear infinite;
+  /* Two cycles stay under 5 seconds, so the dot never counts as blinking content (WCAG 2.2.2). */
+  --animate-pulse-soft: pulse-soft 1.8s ease-in-out 2;
+
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulse-soft {
+    50% {
+      opacity: 0.3;
+    }
+  }
+}
+
+/* The font variables come from Astro's <Font> component at runtime. */
+@theme inline {
+  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-vt323);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+}
+
+/* Accent glow on display type. Forced-colors mode drops text-shadow by itself. */
+@utility glow {
+  text-shadow:
+    0 0 28px rgb(79 227 240 / 0.33),
+    0 0 2px rgb(79 227 240 / 0.6);
+}
+
+/* Underlined text link: a solid rule, dashed on hover. */
+@utility link-rule {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+
+  &:hover {
+    border-bottom-style: dashed;
+  }
+}
+
+/* CRT scanlines over the whole page. Hidden when the user asks for more contrast. */
+@utility scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.22) 0,
+    rgb(0 0 0 / 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+
+  @media (prefers-contrast: more), (forced-colors: active), print {
+    display: none;
+  }
+}
+
+/* The marquee track stops on hover, on keyboard focus and when its pause toggle is on. */
+@utility marquee-track {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--animate-marquee);
+
+    :where(.marquee:hover, .marquee:focus-within, .marquee:has(input:checked)) & {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@utility marquee-mask {
+  @media (prefers-reduced-motion: no-preference) {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}

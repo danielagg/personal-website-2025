@@ -1,0 +1,28 @@
+---
+import Landing from "./Landing.astro";
+import Container from "../components/landing/Container.astro";
+import SiteHeader from "../components/landing/SiteHeader.astro";
+import SiteFooter from "../components/landing/SiteFooter.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import "../styles/prose.css";
+
+// A content page (blog, experience nuggets) in the landing page's design.
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
+---
+
+<Landing title={title} description={description}>
+  <SiteHeader />
+
+  <main id="main-content" tabindex="-1" class="outline-none">
+    <Container class="pt-12 pb-20 md:pt-20 md:pb-30">
+      <slot />
+    </Container>
+  </main>
+
+  <SiteFooter />
+</Landing>

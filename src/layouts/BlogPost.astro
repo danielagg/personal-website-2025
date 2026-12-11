@@ -1,9 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Sidebar from "../components/Sidebar.astro";
+import Page from "./Page.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 
 type Props = CollectionEntry<"blog">["data"];
@@ -11,40 +9,27 @@ type Props = CollectionEntry<"blog">["data"];
 const { title, pubDate, updatedDate } = Astro.props;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={`${title} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
-  </head>
-  <body class="bg-background text-foreground selection:bg-primary selection:text-background">
-    <main class="block w-full px-6 py-6 lg:flex lg:w-3/4 lg:px-12 lg:pt-32 lg:pb-20">
-      <Sidebar />
-      <section class="w-full p-4 lg:w-2/3">
-        <article>
-          <div>
-            <div class="py-6">
-              <a href="/blog" class="text-primary cursor-pointer hover:underline">
-                ↩ Back
-              </a>
-            </div>
+<Page title={`${title} | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+  <article class="max-w-170">
+    <a href="/blog" class="text-accent hover:text-glare text-sm">
+      <span aria-hidden="true">↩ </span>
+      <span class="link-rule">Back</span>
+    </a>
 
-            <h1 class="font-bold">{title}</h1>
-            <section class="-mt-4 pb-6">
-              <FormattedDate date={pubDate} />
-              {updatedDate && (
-                <span class="text-accent">
-                  - last updated on <FormattedDate date={updatedDate} />
-                </span>
-              )}
-            </section>
-          </div>
-          <div class="prose">
-            <slot />
-          </div>
-        </article>
-      </section>
-    </main>
+    <h1 class="font-display text-bright mt-8 text-[clamp(2.75rem,4vw+1.5rem,4.5rem)] leading-[0.95] font-normal">
+      {title}
+    </h1>
+    <p class="text-dim mt-5 text-sm">
+      <FormattedDate date={pubDate} />
+      {updatedDate && (
+        <span>
+          · last updated on <FormattedDate date={updatedDate} />
+        </span>
+      )}
+    </p>
 
-    <Footer />
-  </body>
-</html>
+    <div class="prose border-rule mt-10 border-t pt-10">
+      <slot />
+    </div>
+  </article>
+</Page>

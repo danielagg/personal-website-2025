@@ -1,6 +1,7 @@
 ---
 import ExperienceNugget from "../../components/ExperienceNugget.astro";
-import Layout from "../../layouts/Main.astro";
+import PageHeading from "../../components/landing/PageHeading.astro";
+import Page from "../../layouts/Page.astro";
 import { getCollection } from "astro:content";
 import { sortByFilePath } from "../../utils/sortByFilePath";
 
@@ -18,65 +19,59 @@ const technicalNuggets = await getCollection("technicalExperienceNugget");
 const sortedTechnicalNuggets = technicalNuggets
   .filter((n) => n.filePath)
   .sort((a, b) => sortByFilePath(a.filePath!, b.filePath!));
+
+const groups = [
+  { id: "ai", title: "AI nuggets", note: null, nuggets: sortedAiNuggets },
+  {
+    id: "philosophical",
+    title: "Philosophical nuggets",
+    note: "pre-AI",
+    nuggets: sortedPhilosophicalNuggets,
+  },
+  { id: "technical", title: "Technical nuggets", note: "pre-AI", nuggets: sortedTechnicalNuggets },
+];
 ---
 
-<Layout>
-  <section class="animate-in">
-    <h1>Experience Nuggets</h1>
-    <p class="text-accent">
+<Page>
+  <PageHeading title="Experience Nuggets">
+    <p>
       These are bits and pieces of lessons I've picked up over the years. They are not
       revolutionary, but they are good reminders.
     </p>
-    <p class="text-accent">
+    <p>
       Unapologetically inspired by{" "}
       <a
-        class="text-primary cursor-pointer hover:underline"
+        class="text-accent hover:text-glare"
         href="https://grugbrain.dev"
         target="_blank"
         rel="noopener noreferrer"
       >
-        The Grug Brained Developer
+        <span class="link-rule">The Grug Brained Developer</span>
+        <span class="sr-only"> (opens in a new tab)</span>
       </a>
       , continuously updated.
     </p>
-  </section>
+  </PageHeading>
 
-  <hr class="mt-12 pt-12 opacity-30" />
+  <div class="flex flex-col gap-20 md:gap-28">
+    {groups.map((group) => (
+      <section aria-labelledby={`${group.id}-title`}>
+        <div class="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 md:mb-8">
+          <h2
+            id={`${group.id}-title`}
+            class="font-display text-bright text-[clamp(2.75rem,3vw+1.75rem,3.5rem)] leading-none font-normal uppercase"
+          >
+            {group.title}
+          </h2>
+          {group.note && <p class="text-dim text-sm">({group.note})</p>}
+        </div>
 
-  <section class="animate-in">
-    <h2 class="-mt-12">AI nuggets</h2>
-
-    <div class="flex flex-col gap-6 pt-6">
-      {sortedAiNuggets.map((nugget, index) => {
-        return <ExperienceNugget nugget={nugget} number={index + 1} />;
-      })}
-    </div>
-  </section>
-
-  <hr class="mt-12 pt-12 opacity-30" />
-
-  <section class="animate-in">
-    <h2 class="-mt-12">
-      Philosophical nuggets <span class="text-sm font-normal opacity-60">(pre-AI)</span>
-    </h2>
-
-    <div class="flex flex-col gap-6 pt-6">
-      {sortedPhilosophicalNuggets.map((nugget, index) => {
-        return <ExperienceNugget nugget={nugget} number={index + 1} />;
-      })}
-    </div>
-  </section>
-
-  <hr class="mt-12 pt-12 opacity-30" />
-
-  <section class="animate-in">
-    <h2 class="-mt-12">
-      Technical nuggets <span class="text-sm font-normal opacity-60">(pre-AI)</span>
-    </h2>
-    <div class="flex flex-col gap-6 pt-6">
-      {sortedTechnicalNuggets.map((nugget, index) => {
-        return <ExperienceNugget nugget={nugget} number={index + 1} />;
-      })}
-    </div>
-  </section>
-</Layout>
+        <ol role="list" class="border-rule border-t">
+          {group.nuggets.map((nugget, index) => (
+            <ExperienceNugget nugget={nugget} number={index + 1} />
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Page>

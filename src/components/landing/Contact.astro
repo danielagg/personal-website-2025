@@ -1,0 +1,89 @@
+---
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "../../data/landing";
+import SocialIcon from "./SocialIcon.astro";
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class="border-rule bg-panel mt-24 border px-5 pt-12 pb-10 sm:px-10 md:mt-35 md:px-14 md:pt-18 md:pb-14"
+>
+  <h2
+    id="contact-title"
+    class="font-display text-bright mt-5 text-[clamp(3rem,7vw+1rem,6.5rem)] leading-[0.92] font-normal"
+  >
+    Have something in mind?
+  </h2>
+  <p>Drop me a message!</p>
+
+  <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-5">
+    <div class="flex max-w-full flex-wrap items-stretch gap-2">
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        class="bg-accent text-bg inline-flex min-h-14 max-w-full items-center px-5 text-[0.9375rem] font-semibold break-all hover:brightness-110 sm:px-7 sm:text-base"
+      >
+        {CONTACT_EMAIL}
+        <span aria-hidden="true">&nbsp;→</span>
+      </a>
+      <button
+        type="button"
+        hidden
+        data-copy-email={CONTACT_EMAIL}
+        class="border-rule-strong hover:border-ink hover:text-glare min-h-14 cursor-pointer border px-4 text-sm"
+      >
+        <span data-copy-label>copy</span>
+        <span class="sr-only"> email address</span>
+      </button>
+      <p role="status" class="sr-only" data-copy-status></p>
+    </div>
+
+    <ul
+      role="list"
+      aria-label="Elsewhere"
+      class="text-muted -ml-3 flex flex-wrap items-center gap-1"
+    >
+      {SOCIAL_LINKS.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="me noopener noreferrer"
+            class="hover:text-glare inline-flex size-11 items-center justify-center"
+          >
+            <SocialIcon network={link.label} class="size-5" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const label = button?.querySelector<HTMLElement>("[data-copy-label]");
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  if (button && label && status && navigator.clipboard) {
+    const email = button.dataset.copyEmail ?? "";
+    let reset: number | undefined;
+    button.hidden = false;
+
+    button.addEventListener("click", () => {
+      navigator.clipboard.writeText(email).then(
+        () => {
+          label.textContent = "copied ✓";
+          status.textContent = "Email address copied";
+          window.clearTimeout(reset);
+          reset = window.setTimeout(() => {
+            label.textContent = "copy";
+            status.textContent = "";
+          }, 2000);
+        },
+        () => {
+          status.textContent = "Could not copy. The address is " + email;
+        },
+      );
+    });
+  }
+</script>
