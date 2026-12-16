@@ -2,4 +2,4 @@
 title: "Feature flags > git branches (Deploy != Release)"
 ---
 
-Trunk-based development with feature flags is the way to iterate quickly. Do not write a feature-flag-provider yourself, use a SaaS to be able to soft-release features to users in production. Keep your feature branches down to a minimum. Deploy often to prod, and release via toggling feature flags.
+Trunk-based development with feature flags is the way to iterate quickly. Do not write your own feature-flag provider; use a SaaS solution to soft-launch features to users in production. Keep your feature branches to a minimum. Deploy to production often, and release by toggling feature flags.
