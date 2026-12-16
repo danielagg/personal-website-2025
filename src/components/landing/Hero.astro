@@ -1,3 +1,7 @@
+---
+import ToptalBadge from "../ToptalBadge.astro";
+---
+
 <section aria-labelledby="hero-title" class="pt-10 pb-16 md:pt-16 md:pb-22">
   <h1
     id="hero-title"
@@ -6,9 +10,9 @@
     I build apps and products that <span class="text-accent glow">hold up in production.</span>
   </h1>
 
-  <div class="mt-10 flex flex-wrap items-start gap-x-16 gap-y-12 md:mt-14">
-    <div class="min-w-0 flex-[1_1_25rem]">
-      <p class="text-soft max-w-120 text-[1.0625rem] leading-relaxed">
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-x-16 gap-y-10 md:mt-14">
+    <div class="min-w-0 max-w-120 flex-[1_1_22rem]">
+      <p class="text-soft text-[1.0625rem] leading-relaxed">
         <span class="text-bright font-semibold">Daniel Agg</span>, senior full-stack engineer, based
         in the Netherlands. A decade of shipping .NET, Go and TypeScript. Lately: production AI
         platforms and products.
@@ -28,6 +32,10 @@
           See the work<span aria-hidden="true">&nbsp;↓</span>
         </a>
       </div>
+    </div>
+
+    <div class="relative z-40 shrink-0">
+      <ToptalBadge />
     </div>
   </div>
 </section>
