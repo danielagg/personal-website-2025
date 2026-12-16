@@ -5,11 +5,6 @@ import Page from "../../layouts/Page.astro";
 import { getCollection } from "astro:content";
 import { sortByFilePath } from "../../utils/sortByFilePath";
 
-const aiNuggets = await getCollection("aiExperienceNugget");
-const sortedAiNuggets = aiNuggets
-  .filter((n) => n.filePath)
-  .sort((a, b) => sortByFilePath(a.filePath!, b.filePath!));
-
 const philosophicalNuggets = await getCollection("philosophicalExperienceNugget");
 const sortedPhilosophicalNuggets = philosophicalNuggets
   .filter((n) => n.filePath)
@@ -21,7 +16,6 @@ const sortedTechnicalNuggets = technicalNuggets
   .sort((a, b) => sortByFilePath(a.filePath!, b.filePath!));
 
 const groups = [
-  { id: "ai", title: "AI nuggets", note: null, nuggets: sortedAiNuggets },
   {
     id: "philosophical",
     title: "Philosophical nuggets",
@@ -35,8 +29,7 @@ const groups = [
 <Page>
   <PageHeading title="Experience Nuggets">
     <p>
-      These are bits and pieces of lessons I've picked up over the years. They are not
-      revolutionary, but they are good reminders.
+      These are bits and pieces of lessons I've picked up over the years. They are not revolutionary, but they are good reminders.
     </p>
     <p>
       Unapologetically inspired by{" "}
@@ -49,7 +42,7 @@ const groups = [
         <span class="link-rule">The Grug Brained Developer</span>
         <span class="sr-only"> (opens in a new tab)</span>
       </a>
-      , continuously updated.
+      . Continuously updated.
     </p>
   </PageHeading>
 
