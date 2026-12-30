@@ -63,7 +63,7 @@ export const FEATURED_WORK: {
       "Log hours with manual entry or a live timer, upload receipts with Dutch BTW rates, and track kilometers — then export CSV, Excel, PDF timesheets, and a zip archive for your boekhouder.",
   },
   {
-    name: "Metgeregeld",
+    name: "Geregeld",
     domain: "metgeregeld.nl",
     url: "https://metgeregeld.nl/",
     tagline: "Bookings without the hassle, for small businesses.",
