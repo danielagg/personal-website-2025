@@ -47,6 +47,30 @@ export const SERVICES = [
   },
 ];
 
+export const FEATURED_WORK: {
+  label: string;
+  url: string;
+  sourceUrl?: string;
+  title: string;
+  description: string;
+}[] = [
+  {
+    label: "bonuur.nl",
+    url: "https://bonuur.nl/",
+    sourceUrl: "https://github.com/danielagg/bonuur",
+    title: "Time tracking, receipts, and mileage for Dutch freelancers",
+    description:
+      "A calm web app for Dutch ZZP'ers and small teams. Log hours, receipts with BTW, and mileage, then export CSV, Excel, PDF timesheets, and receipt archives for your boekhouder.",
+  },
+  {
+    label: "metgeregeld.nl",
+    url: "https://metgeregeld.nl/",
+    title: "Bookings without the hassle, for small businesses",
+    description:
+      "A booking tool for businesses that work by appointment. Set your availability, share a link or embed it in your site, and manage bookings and customers in one place.",
+  },
+];
+
 export const JOBS: {
   start: string;
   end: string | null;

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import SectionHeading from "./SectionHeading.astro";
+import { FEATURED_WORK } from "../../data/landing";
 import { sortByFilePath } from "../../utils/sortByFilePath";
 
 // Open-source projects with a live demo; "this website" has none, so it stays out.
@@ -12,26 +13,44 @@ const projects = (await getCollection("project"))
 <section id="work" aria-labelledby="work-title" class="pt-20 md:pt-30">
   <SectionHeading id="work-title" title="Work" />
 
-  <a
-    href="https://metgeregeld.nl/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="border-rule hover:border-rule-strong hover:bg-raise group block border p-5 sm:p-7"
-  >
-    <p class="text-dim text-xs tracking-[0.08em] uppercase">metgeregeld.nl</p>
-    <h3 class="text-bright group-hover:text-glare mt-3 text-[1.375rem] leading-snug font-semibold">
-      Bookings without the hassle, for small businesses
-      <span aria-hidden="true" class="text-accent">
-        {" "}
-        ↗
-      </span>
-      <span class="sr-only"> (opens in a new tab)</span>
-    </h3>
-    <p class="text-muted mt-2 max-w-150">
-      A booking tool for businesses that work by appointment. Set your availability, share a link or
-      embed it in your site, and manage bookings and customers in one place.
-    </p>
-  </a>
+  <ul role="list" class="grid gap-5 md:grid-cols-2">
+    {FEATURED_WORK.map((item) => (
+      <li class="border-rule hover:border-rule-strong hover:bg-raise group relative flex flex-col border p-5 sm:p-7">
+        <div class="flex items-baseline justify-between gap-4">
+          <p class="text-dim text-xs tracking-[0.08em] uppercase">{item.label}</p>
+          {item.sourceUrl && (
+            <a
+              href={item.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent hover:text-glare relative z-10 text-xs"
+            >
+              <span class="link-rule">
+                source<span class="sr-only">: {item.label} (opens in a new tab)</span>
+              </span>
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          )}
+        </div>
+        <h3 class="text-bright group-hover:text-glare mt-3 text-[1.375rem] leading-snug font-semibold">
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="after:absolute after:inset-0"
+          >
+            {item.title}
+            <span aria-hidden="true" class="text-accent">
+              {" "}
+              ↗
+            </span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </h3>
+        <p class="text-muted mt-2 max-w-150">{item.description}</p>
+      </li>
+    ))}
+  </ul>
 
   <div class="mt-12 md:mt-16">
     <h3 class="text-dim mb-3.5 text-xs tracking-[0.08em] uppercase">More projects</h3>
